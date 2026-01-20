@@ -5,6 +5,7 @@
 
 // localhost:3000/catalog
 // o nome da rota é composto pelo nome da pasta
-export default function Catalog() {
-  return <h1>Catalog</h1>;
+export default async function Catalog() {
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  return <h1>Catalogo</h1>;
 }

@@ -1,8 +1,6 @@
-"use client";
-
-import { use } from "react";
-
 // localhost:3000/catalog/product/:id
+import AddToCartButton from "./add-to-cart-button";
+
 // páginas internas precisam referenciar a rota de fora*
 interface ProductProps {
   params: Promise<{
@@ -13,23 +11,21 @@ interface ProductProps {
 // Server Component => Não usa javascript do lado do cliente
 // Client Component => O javascript é enviado ao navegador (cliente)
 
-export default function Product({ params }: ProductProps) {
-  const { data } = use(params);
-  const [productId, size, color] = data;
+export default async function Product({ params }: ProductProps) {
+  const [productId, size, color] = (await params).data;
 
-  console.log(data);
-
-  function addToCart() {
-    console.log("adicionou ao carrinho");
-  }
+  const response = await fetch(
+    "https://api.github.com/users/RicardoFrancoDelgado",
+  );
+  const user = await response.json();
 
   return (
     <div>
       <h1>Product: {productId}</h1>
       <p>size: {size}</p>
       <p>color: {color}</p>
-
-      <button onClick={addToCart}>Adicionar ao carrinho</button>
+      <pre>{JSON.stringify(user)}</pre>
+      <AddToCartButton />
     </div>
   );
 }
